@@ -1,0 +1,22 @@
+# Environment & local credentials
+.env
+.env.*
+!.env.example
+
+# Temporary / OS files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*~
+
+# IDE & Editor folders
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Composer & vendor (if used)
+vendor/
+composer.phar

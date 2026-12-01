@@ -1,0 +1,225 @@
+:root {
+    --primary-navy: #0f172a;
+    --navy-surface: #1e293b;
+    --navy-border: #334155;
+    --accent-blue: #2563eb;
+    --accent-blue-hover: #1d4ed8;
+    --accent-cyan: #06b6d4;
+    --light-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text-primary: #0f172a;
+    --text-muted: #64748b;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+.navbar-brand-name {
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: #ffffff;
+}
+
+/* Navbar Action Buttons: Separate Start Recommendation from Admin */
+.navbar-actions {
+    gap: 1.25rem;
+}
+.navbar-admin {
+    padding-left: 1.25rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+}
+.navbar-admin .btn {
+    opacity: 0.9;
+    transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.navbar-admin .btn:hover {
+    opacity: 1;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-actions {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 0.75rem;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .navbar-admin {
+        padding-left: 0;
+        border-left: none;
+        padding-top: 0.5rem;
+        border-top: 1px dashed rgba(255, 255, 255, 0.15);
+        justify-content: flex-end;
+    }
+}
+
+/* Hero Section */
+.hero-section {
+    background: radial-gradient(circle at 10% 20%, #1e293b 0%, #0f172a 90%);
+    color: #ffffff;
+    padding: 4.5rem 0 3.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(37, 99, 235, 0.2);
+    border: 1px solid rgba(37, 99, 235, 0.4);
+    color: #93c5fd;
+    padding: 0.35rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+}
+
+/* Cards */
+.card-laptop {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+.card-laptop:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.15);
+}
+.laptop-thumbnail {
+    height: 190px;
+    object-fit: cover;
+    width: 100%;
+    background-color: #f1f5f9;
+}
+
+/* Badges */
+.badge-spec {
+    background-color: #f1f5f9;
+    color: #334155;
+    font-weight: 500;
+    border: 1px solid #e2e8f0;
+}
+.badge-cost {
+    background-color: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+.badge-benefit {
+    background-color: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+}
+
+/* Rank 1 Highlight */
+.rank-1-card {
+    border: 2px solid #2563eb !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.25);
+    position: relative;
+}
+.rank-badge-ribbon {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #2563eb;
+    color: white;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Admin Sidebar Layout */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+.admin-sidebar {
+    width: 260px;
+    background-color: var(--primary-navy);
+    color: #e2e8f0;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+.admin-sidebar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-left: 3px solid transparent;
+    transition: all 0.15s ease;
+}
+.admin-sidebar a:hover,
+.admin-sidebar a.active {
+    background-color: var(--navy-surface);
+    color: #ffffff;
+    border-left-color: var(--accent-blue);
+}
+.admin-content {
+    flex-grow: 1;
+    background-color: var(--light-bg);
+    overflow-y: auto;
+}
+
+/* Table Style */
+.table-spk thead th {
+    background-color: #0f172a;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+}
+.table-spk tbody td {
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+/* Progress bar inside table */
+.score-bar {
+    height: 8px;
+    border-radius: 4px;
+    background-color: #e2e8f0;
+    overflow: hidden;
+}
+.score-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb 0%, #06b6d4 100%);
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary-navy);
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+footer a:hover {
+    color: #ffffff;
+}
